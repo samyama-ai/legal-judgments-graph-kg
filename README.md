@@ -101,26 +101,84 @@ To query it from **Claude / HTTP / CLI**, serve it on a running engine — see
 
 ## Example Queries
 
-```cypher
-// Most productive judges
-MATCH (j:Judge)-[:DECIDED]->(c:Case)
-RETURN j.name AS judge, count(DISTINCT c) AS cases
-ORDER BY cases DESC LIMIT 5
-// Dipak Misra (104), T. S. Thakur (81), A. K. Sikri (74), Rohinton F. Nariman (74), Kurian Joseph (68)
+Each was run on Samyama Graph v1.20.0 against the published `v1.0`
+`legal-judgments.sgsnap` (4,462 nodes, 8,363 edges). Every `ORDER BY` ends on a
+name, so tied rows always print in the same order.
 
-// Judges who most often sit together
+**Most productive judges**
+
+```cypher
+MATCH (j:Judge)-[:DECIDED]->(c:Case)
+RETURN j.name AS judge, count(c) AS cases
+ORDER BY cases DESC, judge
+LIMIT 5
+```
+
+| judge | cases |
+|---|---|
+| Dipak Misra | 104 |
+| T. S. Thakur | 81 |
+| A. K. Sikri | 74 |
+| Rohinton F. Nariman | 74 |
+| Kurian Joseph | 68 |
+
+**Judges who most often sit together**
+
+```cypher
 MATCH (j1:Judge)-[:DECIDED]->(c:Case)<-[:DECIDED]-(j2:Judge)
 WHERE j1.name < j2.name
-RETURN j1.name, j2.name, count(DISTINCT c) AS cases_together
-ORDER BY cases_together DESC LIMIT 5
-// Kurian Joseph & Rohinton F. Nariman lead with 55
-
-// Laws spanning the widest range of topics (two-hop)
-MATCH (a:Act)<-[:CITES]-(c:Case)-[:ABOUT]->(t:Topic)
-RETURN a.name, count(DISTINCT t.category) AS topic_breadth, count(DISTINCT c) AS cases
-ORDER BY topic_breadth DESC LIMIT 5
-// Constitution of India — all 11 topic categories
+RETURN j1.name AS judge, j2.name AS with_judge, count(c) AS cases_together
+ORDER BY cases_together DESC, judge, with_judge
+LIMIT 5
 ```
+
+| judge | with_judge | cases_together |
+|---|---|---|
+| Kurian Joseph | Rohinton F. Nariman | 55 |
+| Dipak Misra | Shiva Kirti Singh | 46 |
+| Prafulla C. Pant | Ranjan Gogoi | 33 |
+| R. Banumathi | T. S. Thakur | 33 |
+| Abhay Manohar Sapre | J. Chelameswar | 32 |
+
+**Laws spanning the widest range of topics (two hops)**
+
+```cypher
+MATCH (a:Act)<-[:CITES]-(c:Case)-[:ABOUT]->(t:Topic)
+RETURN a.name AS act, count(DISTINCT t.category) AS topic_breadth, count(DISTINCT c) AS cases
+ORDER BY topic_breadth DESC, act
+LIMIT 5
+```
+
+| act | topic_breadth | cases |
+|---|---|---|
+| Constitution of India | 11 | 173 |
+| Code of Civil Procedure, 1908 | 10 | 34 |
+| Code of Criminal Procedure, 1973 | 10 | 42 |
+| Indian Penal Code | 9 | 122 |
+| Mines and Minerals (Development and Regulation) Act, 1957 | 9 | 6 |
+
+The Constitution of India is cited in cases across all 11 topic categories.
+
+**Which topic categories cover the most judgments?**
+
+```cypher
+MATCH (c:Case)-[:ABOUT]->(t:Topic)
+RETURN t.category AS category, count(DISTINCT c) AS cases, count(DISTINCT t) AS topics
+ORDER BY cases DESC, category
+LIMIT 6
+```
+
+| category | cases | topics |
+|---|---|---|
+| procedural | 467 | 584 |
+| administrative | 269 | 422 |
+| civil | 192 | 231 |
+| criminal | 174 | 297 |
+| constitutional | 169 | 262 |
+| property | 114 | 143 |
+
+A judgment can carry topics in several categories, so the case counts add up to
+more than 589.
 
 See the full **[100-query showcase](docs/100-queries.md)** — from single-table aggregations to network intelligence that SQL cannot express.
 
