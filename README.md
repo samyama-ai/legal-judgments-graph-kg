@@ -60,6 +60,22 @@ New here? Start with the guides:
 
 ## Schema
 
+<!-- schema:begin -->
+<!-- samyama schema legal-judgments.sgsnap | Samyama Graph v1.20.0 | sha256 b93e77666a87683f0fb84b68eeedbba21f03ec3f5fd725dbd3ed6d4979633190 | 2026-12-24 -->
+```mermaid
+graph LR
+    Act["Act<br/>446"]
+    Case["Case<br/>589"]
+    Judge["Judge<br/>34"]
+    Party["Party<br/>1102"]
+    Topic["Topic<br/>2291"]
+    Case -->|"ABOUT (3041)"| Topic
+    Case -->|"CITES (2749)"| Act
+    Judge -->|"DECIDED (1264)"| Case
+    Party -->|"PARTY_IN (1309)"| Case
+```
+<!-- schema:end -->
+
 **5 node labels** — Topic (2,291), Party (1,102), Case (589), Act (446), Judge (34)
 
 **4 edge types** — DECIDED, PARTY_IN, CITES, ABOUT
