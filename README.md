@@ -109,7 +109,7 @@ name, so tied rows always print in the same order.
 
 ```cypher
 MATCH (j:Judge)-[:DECIDED]->(c:Case)
-RETURN j.name AS judge, count(c) AS cases
+RETURN j.name AS judge, count(DISTINCT c) AS cases
 ORDER BY cases DESC, judge
 LIMIT 5
 ```
@@ -127,7 +127,7 @@ LIMIT 5
 ```cypher
 MATCH (j1:Judge)-[:DECIDED]->(c:Case)<-[:DECIDED]-(j2:Judge)
 WHERE j1.name < j2.name
-RETURN j1.name AS judge, j2.name AS with_judge, count(c) AS cases_together
+RETURN j1.name AS judge, j2.name AS with_judge, count(DISTINCT c) AS cases_together
 ORDER BY cases_together DESC, judge, with_judge
 LIMIT 5
 ```
