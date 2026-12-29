@@ -7,7 +7,7 @@ date-released: "2026-08-17"
 authors:
   - family-names: "Kuduka"
     given-names: "Raghu Varma"
-    affiliation: "Samyama"
+    affiliation: "VaidhyaMegha Private Limited"
 license: CC-BY-4.0
 repository-code: "https://github.com/samyama-ai/legal-judgments-graph-kg"
 repository-artifact: "https://huggingface.co/datasets/VaidhyaMegha/legal-judgments-kg/tree/e3d1cbf2bd9342cdfdf7be4ea5bab73058d94440"
