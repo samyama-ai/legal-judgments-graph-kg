@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this knowledge graph, please cite it as below. README.md's How to cite section has details."
+title: "Legal Judgments Knowledge Graph: Indian Supreme Court judgments (2016)"
+type: dataset
+version: "1.0"
+date-released: "2026-08-17"
+authors:
+  - family-names: "Kuduka"
+    given-names: "Raghu Varma"
+    affiliation: "Samyama"
+license: CC-BY-4.0
+repository-code: "https://github.com/samyama-ai/legal-judgments-graph-kg"
+repository-artifact: "https://huggingface.co/datasets/VaidhyaMegha/legal-judgments-kg/tree/e3d1cbf2bd9342cdfdf7be4ea5bab73058d94440"
+abstract: "589 Supreme Court of India judgments from 2016 as a property graph: cases, the judges who decided them, the parties before them, the acts they cite down to the section, and the legal topics they turn on. 4,462 nodes and 8,363 edges."
+keywords:
+  - "knowledge-graph"
+  - "samyama"
+  - "property-graph"
+  - "legal"
+  - "case law"
+  - "Supreme Court of India"
+  - "citation network"
+# The Zenodo DOI for release v1.0 is added here once the deposit is published (KG-06).
