@@ -233,6 +233,31 @@ pyproject.toml
 | Original source | [registry.opendata.aws/indian-supreme-court-judgments](https://registry.opendata.aws/indian-supreme-court-judgments/) |
 | Contact | [samyama.dev/contact](https://samyama.dev/contact) |
 
+## How to cite
+
+If you use this knowledge graph, cite the release you used. This is release v1.0, published
+on Hugging Face at a pinned revision. [`CITATION.cff`](CITATION.cff) carries the same metadata in
+machine-readable form, and GitHub's "Cite this repository" button reads it.
+
+```bibtex
+@misc{legal_judgments_graph_kg_2026,
+  title        = {{Legal Judgments Knowledge Graph: Indian Supreme Court judgments (2016)}},
+  author       = {Kuduka, Raghu Varma},
+  year         = {2026},
+  version      = {1.0},
+  publisher    = {Hugging Face},
+  howpublished = {\url{https://huggingface.co/datasets/VaidhyaMegha/legal-judgments-kg/tree/e3d1cbf2bd9342cdfdf7be4ea5bab73058d94440}},
+  note         = {Loader: \url{https://github.com/samyama-ai/legal-judgments-graph-kg}}
+}
+```
+
+**DOI: to be added once minted.** Release v1.0 is being deposited on Zenodo with its data
+files and a SHA-256 manifest. The DOI goes into this section and into `CITATION.cff` once the
+deposit is published; until then, cite the pinned revision above.
+
+Credit the upstream data as well. Indian Supreme Court Judgments, curated by Dattam Labs,
+accessed from the AWS Open Data Registry. Licensed CC BY 4.0.
+
 ## License
 
 Apache 2.0 covers the **code** in this repository. The **data** is a separate matter: the
